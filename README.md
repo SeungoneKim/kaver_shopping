@@ -2,6 +2,8 @@
 
 A frontend clone of [Naver Shopping](https://shopping.naver.com/ns/home) — South Korea's largest shopping platform.
 
+**Live Demo:** [https://seungonekim.github.io/kaver_shopping/](https://seungonekim.github.io/kaver_shopping/)
+
 ## Features
 
 - **Header & Search Bar** — Naver-branded green search bar with sticky navigation

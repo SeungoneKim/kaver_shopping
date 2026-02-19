@@ -6,49 +6,47 @@ This project is a **pure static website** (HTML + CSS + JavaScript) with no buil
 
 ## Option A: GitHub Pages (Free, Instant Public URL)
 
-GitHub Pages lets you host this site for free at `https://<your-username>.github.io/<repo-name>/`.
+This repo is configured to auto-deploy via **GitHub Actions** to:
 
-### Step-by-step
+**https://seungonekim.github.io/kaver_shopping/**
 
-1. **Push this repository to GitHub** (if you haven't already):
+### How it works
 
-   ```bash
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
-   git branch -M main
-   git push -u origin main
-   ```
+A GitHub Actions workflow (`.github/workflows/deploy.yml`) automatically deploys the site whenever you push to `main` or `claude/clone-naver-shopping-I5xkl`.
 
-2. **Enable GitHub Pages**:
+### One-time setup (required)
 
-   - Go to your repository on GitHub: `https://github.com/<your-username>/<repo-name>`
-   - Click **Settings** (top menu bar)
-   - In the left sidebar, click **Pages**
-   - Under **Source**, select **Deploy from a branch**
-   - Under **Branch**, select `main` and folder `/ (root)`
-   - Click **Save**
+Since `seungonekim.github.io` is already used by another repo, this project deploys as a **project site** at `/kaver_shopping/`.
 
-3. **Wait 1-2 minutes** for the deployment to complete.
+1. Go to your repository: **https://github.com/SeungoneKim/kaver_shopping**
+2. Click **Settings** (top menu bar)
+3. In the left sidebar, click **Pages**
+4. Under **Build and deployment > Source**, select **GitHub Actions**
+5. That's it — the workflow will handle the rest on the next push
 
-4. **Access your site** at:
-   ```
-   https://<your-username>.github.io/<repo-name>/
-   ```
+### First deployment
 
-### Troubleshooting GitHub Pages
+After enabling GitHub Actions as the source, the workflow will trigger automatically. Wait 1-2 minutes and visit:
 
-- If the page shows a 404, wait a few more minutes and refresh. First deployments can take up to 5 minutes.
-- Make sure `index.html` is at the **root** of the repository (not inside a subfolder).
-- If you use a custom domain, add a `CNAME` file to the repository root with your domain name.
+```
+https://seungonekim.github.io/kaver_shopping/
+```
 
 ### Updating the Site
 
-Any new commits pushed to the `main` branch will automatically redeploy:
+Any new commits pushed will automatically redeploy:
 
 ```bash
 git add .
 git commit -m "Update site"
-git push origin main
+git push
 ```
+
+### Troubleshooting
+
+- If you see a 404, make sure you selected **GitHub Actions** (not "Deploy from a branch") as the source in Settings > Pages.
+- First deployments can take up to 5 minutes. Refresh and wait.
+- Check the **Actions** tab in your repo to see deployment status.
 
 ---
 
